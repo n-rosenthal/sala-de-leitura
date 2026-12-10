@@ -12,6 +12,11 @@ from .Livro import Livro
 from .Associado import Associado
 
 
+def default_data_prevista():
+    """Prazo padrão de devolução: 7 dias a partir de hoje (callable serializável em migrations)."""
+    return now().date() + timedelta(days=7)
+
+
 class Emprestimo(models.Model):
     class Meta:
         indexes = [
@@ -34,7 +39,7 @@ class Emprestimo(models.Model):
     data_emprestimo = models.DateField(auto_now_add=True)
 
     # default é um callable, não um valor fixo calculado no boot
-    data_prevista = models.DateField(default='Emprestimo.default_data_prevista')
+    data_prevista = models.DateField(default=default_data_prevista)
 
     data_devolucao = models.DateField(null=True, blank=True)
 
@@ -59,7 +64,7 @@ class Emprestimo(models.Model):
         
         Por padrão, a data prevista para devolução é 7 dias a partir da data de empréstimo.
         """
-        return now().date() + timedelta(days=7)
+        return default_data_prevista()
 
     def clean(self):
         """
