@@ -14,6 +14,7 @@
 import logging
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -23,7 +24,7 @@ from rest_framework import status
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError, InvalidToken
 
-from api.serializers.auth import LoginSerializer, AssociadoAuthSerializer
+from api.serializers.Auth import LoginSerializer, AssociadoAuthSerializer
 from api.models import Associado
 
 logger = logging.getLogger("api.auth")
@@ -181,8 +182,9 @@ class RefreshView(APIView):
             refresh  = RefreshToken(refresh_token)
             # blacklista o token atual e emite um novo (ROTATE_REFRESH_TOKENS)
             refresh.blacklist()
-            new_refresh = RefreshToken.for_user(refresh.access_token.payload)
-        except (TokenError, InvalidToken) as exc:
+            user = get_user_model().objects.get(pk=refresh["user_id"], is_active=True)
+            new_refresh = RefreshToken.for_user(user)
+        except (TokenError, InvalidToken, KeyError, get_user_model().DoesNotExist):
             return Response(
                 {"detail": "Refresh token inválido ou expirado."},
                 status=status.HTTP_401_UNAUTHORIZED,
