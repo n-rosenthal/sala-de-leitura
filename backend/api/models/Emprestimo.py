@@ -3,18 +3,12 @@
 
     @version: 1.3
 """
-from datetime import timedelta
 from django.db import models
 from django.core.exceptions import ValidationError
-from django.utils.timezone import now
 
+from .prazos import default_data_prevista
 from .Livro import Livro
 from .Associado import Associado
-
-
-def default_data_prevista():
-    """Prazo padrão de devolução: 7 dias a partir de hoje (callable serializável em migrations)."""
-    return now().date() + timedelta(days=7)
 
 
 class Emprestimo(models.Model):
