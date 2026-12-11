@@ -1,7 +1,7 @@
 // components/auth/RequireAuth.tsx
 "use client";
 
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/hooks/auth";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 

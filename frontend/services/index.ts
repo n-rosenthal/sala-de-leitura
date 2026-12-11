@@ -11,8 +11,10 @@
 // Cliente HTTP (Client Components)
 export { default as api } from "./api";
 
-// Cliente HTTP (Server Components)
-export { default as serverApi } from "./server-api";
+// Cliente HTTP (Server Components): NÃO reexportado aqui.
+// `server-api.ts` usa `import "server-only"`, e este barril é importado por
+// hooks de Client Components. Em Server Components, importe diretamente:
+//   import serverApi from "@/services/server-api";
 
 // Autenticação
 export { login, logout, getMe, refreshToken } from "./auth";

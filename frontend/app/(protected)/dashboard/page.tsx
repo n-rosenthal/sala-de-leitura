@@ -27,7 +27,7 @@ import { Associado,
 import api from "@/services/api";
 
 //  Contexto de autenticação
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/hooks/auth";
 
 //  Componentes do dashboard
 import { ManagerGreetingCard }      from "@/components/domain/dashboard/ManagerGreetingCard";
