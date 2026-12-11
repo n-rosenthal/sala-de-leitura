@@ -8,7 +8,7 @@
 
 import { useEmprestimosAtivos } from "@/hooks/domain/emprestimos/useEmprestimosAtivos";
 import { useRenovarEmprestimo } from "@/hooks/domain/emprestimos/useRenovarEmprestimo";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/hooks/auth";
 
 export default function EmprestimosPage() {
   const { user } = useAuth();

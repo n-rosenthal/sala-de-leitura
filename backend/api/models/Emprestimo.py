@@ -3,11 +3,10 @@
 
     @version: 1.3
 """
-from datetime import timedelta
 from django.db import models
 from django.core.exceptions import ValidationError
-from django.utils.timezone import now
 
+from .prazos import default_data_prevista
 from .Livro import Livro
 from .Associado import Associado
 
@@ -34,7 +33,7 @@ class Emprestimo(models.Model):
     data_emprestimo = models.DateField(auto_now_add=True)
 
     # default é um callable, não um valor fixo calculado no boot
-    data_prevista = models.DateField(default='Emprestimo.default_data_prevista')
+    data_prevista = models.DateField(default=default_data_prevista)
 
     data_devolucao = models.DateField(null=True, blank=True)
 
@@ -59,7 +58,7 @@ class Emprestimo(models.Model):
         
         Por padrão, a data prevista para devolução é 7 dias a partir da data de empréstimo.
         """
-        return now().date() + timedelta(days=7)
+        return default_data_prevista()
 
     def clean(self):
         """

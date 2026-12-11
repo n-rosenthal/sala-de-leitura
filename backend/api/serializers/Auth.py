@@ -71,9 +71,9 @@ class AssociadoAuthSerializer(serializers.ModelSerializer):
     user = DjangoUserSerializer(read_only=True)
 
     # Properties do modelo expostas explicitamente
-    nome_completo = serializers.CharField(source="nome_completo", read_only=True)
-    email        = serializers.EmailField(source="email", read_only=True)
-    esta_ativo   = serializers.BooleanField(source="esta_ativo", read_only=True)
+    nome_completo = serializers.CharField(read_only=True)
+    email        = serializers.EmailField(read_only=True)
+    esta_ativo   = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = Associado

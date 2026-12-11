@@ -86,6 +86,11 @@ class AssociadoCreateSerializer(AssociadoSerializer):
     class Meta(AssociadoSerializer.Meta):
         fields = AssociadoSerializer.Meta.fields + ['password', 'password_confirmation']
     
+    def validate_username(self, value):
+        if User.objects.filter(username__iexact=value).exists():
+            raise serializers.ValidationError("Já existe um usuário com este nome de usuário.")
+        return value
+
     def validate(self, data):
         """Validação personalizada para criação"""
         if data.get('password') != data.get('password_confirmation'):

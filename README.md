@@ -91,6 +91,20 @@ Veja também `documentação/autenticação.md`
 
 ---
 
+## Testes
+
+Os testes do backend usam o runner do Django e exigem um PostgreSQL acessível (as mesmas variáveis `POSTGRES_*` do `docker-compose.yml`):
+
+```bash
+cd backend
+mkdir -p logs          # o LOGGING grava em logs/audit.log
+python manage.py test
+```
+
+A CI (`.github/workflows/ci.yml`) roda `check`, `makemigrations --check` e os testes do backend com Postgres 16, além de instalar e fazer o build do frontend.
+
+---
+
 ## Deploy
 
 O foco atual de deploy do projeto é sua visualização e testes de integração. O sistema não está em estágio de produção, nem está pronto para ter usuários reais.
